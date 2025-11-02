@@ -50,4 +50,13 @@ public class Lotto {
     public List<Integer> getNumbers() {
         return numbers;
     }
+
+    public Rank getRank(WinningNumbers winningNumbers) {
+        int matchCount = (int) numbers.stream()
+                .filter(winningNumbers.getSixWinNums().getNumbers()::contains)
+                .count();
+        boolean bonusMatch = numbers.contains(winningNumbers.getBonusNumber().getNumber());
+
+        return Rank.from(matchCount,bonusMatch);
+    }
 }

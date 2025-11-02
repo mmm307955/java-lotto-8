@@ -14,4 +14,12 @@ public class Prize {
     public long getAmount() {
         return amount;
     }
+
+    public Prize add(Prize another) {
+        return new Prize(this.amount + another.amount);
+    }
+
+    public Prize multiply(int count) {
+        return new Prize(this.amount * count);
+    }
 }

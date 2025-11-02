@@ -1,5 +1,9 @@
 package lotto.domain;
 
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
 public enum Rank {
     NONE(0, Prize.from(0L), false),
     FIFTH(3, Prize.from(5_000L), false),
@@ -7,6 +11,8 @@ public enum Rank {
     THIRD(5, Prize.from(1_500_000L), false),
     SECOND(5, Prize.from(30_000_000L), true),
     FIRST(6, Prize.from(2_000_000_000L), false);
+
+    private static final List<Rank> lottosRanks = Collections.unmodifiableList(Arrays.asList(values()));
 
     private final int matchCount;
     private final Prize prize;
@@ -16,5 +22,22 @@ public enum Rank {
         this.matchCount = matchCount;
         this.prize = prize;
         this.isBonusMatch = isBonusMatch;
+    }
+
+    public Prize getPrize() {
+        return prize;
+    }
+
+    public static Rank from(int matchCount, boolean isBonusMatch) {
+        return lottosRanks.stream()
+                .filter(result -> result.matchCount == matchCount)
+                .filter(result -> {
+                    if (matchCount == 5) {
+                        return result.isBonusMatch == isBonusMatch;
+                    }
+                    return true;
+                })
+                .findFirst()
+                .orElse(NONE);
     }
 }

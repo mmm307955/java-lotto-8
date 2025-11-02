@@ -21,6 +21,9 @@ public class InputView {
     }
 
     private static void validateAmount(String input) {
+        if (input == null || input.isBlank()) {
+            throw new IllegalArgumentException("[ERROR] 구입 금액 입력이 비어있습니다.");
+        }
         if (!input.matches("\\d+")) {
             throw new IllegalArgumentException("[ERROR] 구입 금액은 숫자만 입력할 수 있습니다.");
         }
@@ -55,7 +58,15 @@ public class InputView {
     public static BonusNumber inputBonusNumber(Lotto winningNumbers) {
         System.out.println();
         System.out.println("보너스 번호를 입력해 주세요.");
-        int input = Integer.parseInt(Console.readLine());
-        return new BonusNumber(input, winningNumbers);
+        String input = validateBonusNumber(Console.readLine());
+        int bonusNum = Integer.parseInt(input);
+        return new BonusNumber(bonusNum, winningNumbers);
+    }
+
+    private static String validateBonusNumber(String input) {
+        if (input == null || !input.strip().matches("\\d+")) {
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 숫자여야 합니다.");
+        }
+        return input;
     }
 }
