@@ -4,6 +4,7 @@ import camp.nextstep.edu.missionutils.Console;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
+import lotto.domain.BonusNumber;
 import lotto.domain.Lotto;
 
 public class InputView {
@@ -15,12 +16,14 @@ public class InputView {
     public static int inputMoney() {
         System.out.println("구입금액을 입력해 주세요.");
         String input = Console.readLine();
+        validateAmount(input);
+        return Integer.parseInt(input);
+    }
 
+    private static void validateAmount(String input) {
         if (!input.matches("\\d+")) {
             throw new IllegalArgumentException("[ERROR] 구입 금액은 숫자만 입력할 수 있습니다.");
         }
-
-        return Integer.parseInt(input);
     }
 
     public static Lotto inputWinningNumbers() {
@@ -47,5 +50,12 @@ public class InputView {
                 .map(String::strip)
                 .map(Integer::parseInt)
                 .collect(Collectors.toList());
+    }
+
+    public static BonusNumber inputBonusNumber(Lotto winningNumbers) {
+        System.out.println();
+        System.out.println("보너스 번호를 입력해 주세요.");
+        int input = Integer.parseInt(Console.readLine());
+        return new BonusNumber(input, winningNumbers);
     }
 }

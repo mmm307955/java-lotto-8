@@ -34,9 +34,10 @@ public class Lotto {
     }
 
     private static void validateRange(List<Integer> numbers) {
-        boolean hasInvalidRange = numbers.stream().anyMatch(num -> num < LottoRule.LOTTO_START_NUM || num > LottoRule.LOTTO_END_NUM);
-        if (hasInvalidRange) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
+        for (int number : numbers) {
+            if (number < LottoRule.LOTTO_START_NUM || number > LottoRule.LOTTO_END_NUM) {
+                throw new IllegalArgumentException("[ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.");
+            }
         }
     }
 
