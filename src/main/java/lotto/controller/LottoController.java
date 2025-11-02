@@ -4,6 +4,7 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import lotto.domain.BonusNumber;
 import lotto.domain.Lotto;
@@ -18,8 +19,8 @@ public class LottoController {
     private final LottoMachine lottoMachine = new LottoMachine();
 
     public void run() {
-        int puttedAmount = InputView.inputMoney();
-        List<Lotto> lottos = lottoMachine.buyLottos(puttedAmount);
+        int puttedAmount = repeat(InputView::inputMoney);
+        List<Lotto> lottos = repeat(() -> lottoMachine.buyLottos(puttedAmount));
         OutputView.printLottos(lottos);
 
         WinningNumbers winningNumbers = createWinningNumbers();
@@ -29,8 +30,8 @@ public class LottoController {
     }
 
     private WinningNumbers createWinningNumbers() {
-        Lotto sixWinNums = InputView.inputWinningNumbers();
-        BonusNumber bonusNumber = InputView.inputBonusNumber(sixWinNums);
+        Lotto sixWinNums = repeat(InputView::inputWinningNumbers);
+        BonusNumber bonusNumber = repeat(() -> InputView.inputBonusNumber(sixWinNums));
         return new WinningNumbers(sixWinNums, bonusNumber);
     }
 
@@ -42,5 +43,14 @@ public class LottoController {
                         Collectors.summingInt(e -> 1)
                 ));
         return new PrizeCalculator(result);
+    }
+
+    private <T> T repeat(Supplier<T> suppier) {
+        try {
+            return suppier.get();
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            OutputView.printError(e.getMessage());
+            return repeat(suppier);
+        }
     }
 }

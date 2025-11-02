@@ -11,8 +11,7 @@ public class BonusNumber {
 
     private void validateDuplicate(int number, Lotto winningNumbers) {
         if (winningNumbers.getNumbers().contains(number)) {
-            System.out.println("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException("[ERROR] 보너스 번호는 당첨 번호와 중복될 수 없습니다.");
         }
     }
 

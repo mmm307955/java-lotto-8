@@ -27,13 +27,12 @@ public class LottoMachine {
         if (amount > MAX_PURCHASE_LIMIT) {
             throw new IllegalArgumentException("[ERROR] 구입 금액은 20억 이하만 가능합니다.");
         }
-    }
-
-    private int calculateTicketCount(int amount) {
         if (amount % LottoRule.ONE_LOTTO_PRICE != 0) {
             throw new IllegalArgumentException("[ERROR] 구입 금액은 1000원 단위로 가능합니다.");
         }
-        return amount / LottoRule.ONE_LOTTO_PRICE;
     }
 
+    private int calculateTicketCount(int amount) {
+        return amount / LottoRule.ONE_LOTTO_PRICE;
+    }
 }

@@ -57,6 +57,6 @@ public class Lotto {
                 .count();
         boolean bonusMatch = numbers.contains(winningNumbers.getBonusNumber().getNumber());
 
-        return Rank.from(matchCount,bonusMatch);
+        return Rank.from(matchCount, bonusMatch);
     }
 }

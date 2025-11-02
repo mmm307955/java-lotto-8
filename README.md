@@ -19,8 +19,9 @@
 - [x] 로또 1장의 가격은 1,000원이다.
 - [x] 당첨 번호와 보너스 번호를 입력받는다.
 - [x] 사용자가 구매한 로또 번호와 당첨 번호를 비교하여 당첨 내역 및 수익률을 출력하고 로또 게임을 종료한다.
-- [ ] 사용자가 잘못된 값을 입력할 경우 IllegalArgumentException을 발생시키고, "[ERROR]"로 시작하는 에러 메시지를 출력 후 그 부분부터 입력을 다시 받는다.
-    - [ ] Exception이 아닌 IllegalArgumentException, IllegalStateException 등과 같은 명확한 유형을 처리한다.
+- [x] 사용자가 잘못된 값을 입력할 경우 IllegalArgumentException을 발생시키고, "[ERROR]"로 시작하는 에러 메시지를 출력 후 그 부분부터 입력을 다시 받는다.
+    - [x] Exception이 아닌 IllegalArgumentException, IllegalStateException 등과 같은 명확한 유형을 처리한다.
+- [x] 로또를 한 번에 구매할 수 있는 최대 금액은 20억까지이다.
 
 ### 입출력 요구 사항
 
@@ -76,7 +77,7 @@
 총 수익률은 62.5%입니다.
 ```
 
-- [ ] 예외 상황 시 에러 문구를 출력해야 한다. 단, 에러 문구는 "[ERROR]"로 시작해야 한다.
+- [x] 예외 상황 시 에러 문구를 출력해야 한다. 단, 에러 문구는 "[ERROR]"로 시작해야 한다.
 
 ```
 [ERROR] 로또 번호는 1부터 45 사이의 숫자여야 합니다.
