@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class LottoMachine {
-    private static final int ONE_LOTTO_TICKET_PRICE = 1000;
     private static final int MAX_PURCHASE_LIMIT = 2_000_000_000;
 
     public List<Lotto> buyLottos(int amount) {
@@ -31,11 +30,10 @@ public class LottoMachine {
     }
 
     private int calculateTicketCount(int amount) {
-        int ticketCount = amount / ONE_LOTTO_TICKET_PRICE;
-        if (amount % ONE_LOTTO_TICKET_PRICE != 0) {
+        if (amount % LottoRule.ONE_LOTTO_PRICE != 0) {
             throw new IllegalArgumentException("[ERROR] 구입 금액은 1000원 단위로 가능합니다.");
         }
-        return ticketCount;
+        return amount / LottoRule.ONE_LOTTO_PRICE;
     }
 
 }

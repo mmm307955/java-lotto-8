@@ -13,5 +13,6 @@ public class LottoController {
         int puttedAmount = InputView.inputMoney();
         List<Lotto> lottos = lottoMachine.buyLottos(puttedAmount);
         OutputView.printLottos(lottos);
+        Lotto winningLotto = InputView.inputWinningNumbers();
     }
 }

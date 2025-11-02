@@ -1,6 +1,10 @@
 package lotto.view;
 
 import camp.nextstep.edu.missionutils.Console;
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.Collectors;
+import lotto.domain.Lotto;
 
 public class InputView {
 
@@ -17,5 +21,31 @@ public class InputView {
         }
 
         return Integer.parseInt(input);
+    }
+
+    public static Lotto inputWinningNumbers() {
+        System.out.println("당첨 번호를 입력해 주세요.");
+        String input = Console.readLine();
+
+        validateWinningInput(input);
+        List<Integer> eachNumbers = splitWinningNumbers(input);
+
+        return new Lotto(eachNumbers);
+    }
+
+    private static void validateWinningInput(String input) {
+        if (input == null || input.isBlank()) {
+            throw new IllegalArgumentException("[ERROR] 당첨 번호 입력이 비어있습니다.");
+        }
+        if (!input.matches("[0-9,\\s]+")) {
+            throw new IllegalArgumentException("[ERROR] 당첨 번호는 숫자와 쉼표(,)로만 구성되어야 합니다.");
+        }
+    }
+
+    private static List<Integer> splitWinningNumbers(String input) {
+        return Arrays.stream(input.split(","))
+                .map(String::strip)
+                .map(Integer::parseInt)
+                .collect(Collectors.toList());
     }
 }
