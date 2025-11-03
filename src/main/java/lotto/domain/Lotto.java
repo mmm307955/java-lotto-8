@@ -1,6 +1,7 @@
 package lotto.domain;
 
 import camp.nextstep.edu.missionutils.Randoms;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -14,10 +15,14 @@ public class Lotto {
     }
 
     public static Lotto createOneLottoTicket() {
-        List<Integer> numbers = Randoms.pickUniqueNumbersInRange(LottoRule.LOTTO_START_NUM,
-                LottoRule.LOTTO_END_NUM, LottoRule.LOTTO_PICK_COUNT);
-        Collections.sort(numbers);
-        return new Lotto(numbers);
+        List<Integer> numbers = Randoms.pickUniqueNumbersInRange(
+                LottoRule.LOTTO_START_NUM,
+                LottoRule.LOTTO_END_NUM,
+                LottoRule.LOTTO_PICK_COUNT
+        );
+        List<Integer> sortedNumbers = new ArrayList<>(numbers);
+        Collections.sort(sortedNumbers);
+        return new Lotto(sortedNumbers);
     }
 
     private void validate(List<Integer> numbers) {
